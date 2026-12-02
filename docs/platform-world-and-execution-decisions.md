@@ -1,14 +1,14 @@
-# Platforma, świat i wykonanie
+# Platform, World, and Execution
 
-Szczegółowe ustalenia platformy, wykonania i bezpieczeństwa są w [decyzji 01](decisions/01-platform-and-version.md), [decyzji 02](decisions/02-mod-architecture.md) i [decyzji 03](decisions/03-incremental-building.md). Ten plik zbiera ich operacyjne konsekwencje.
+Detailed platform, execution, and safety choices are in [Decision 1](decisions/01-platform-and-version.md), [Decision 2](decisions/02-mod-architecture.md), and [Decision 3](decisions/03-incremental-building.md). This page summarizes their operational consequences.
 
-## Kontrakt wykonania
+## Execution contract
 
-- Cel docelowy MVP: Java Edition i Fabric w jednej przypiętej wersji.
-- Pierwszy prototyp: niezależny generator eksportujący strukturę; bez edycji prawdziwego świata.
-- Integracja gry: serwer jest autorytetem dla zmian, a użytkownik ogląda podgląd i potwierdza budowę.
-- Limity obejmują wymiary, wysokość, liczbę bloków, dozwolone bloki i rozmiar partii.
-- Zajęte bloki nie są po cichu niszczone. Zmiana istniejących bloków wymaga jawnego trybu i cofania.
-- Długie zadania mają postęp, pauzę/anulowanie i czytelny stan błędu.
+- Target Java Edition and Fabric on one pinned version for the in-game MVP.
+- First prototype: an independent generator that exports a structure without editing a live world.
+- In-game integration: the server is authoritative, and the user previews and confirms construction.
+- Enforce limits for dimensions, height, block count, allowed blocks, and batch size.
+- Never silently destroy occupied blocks. Replacing them requires an explicit option and undo support.
+- Long-running jobs report progress, support pause/cancel, and expose failures clearly.
 
-Survivalowy bot, zbieranie zasobów, adaptacja do terenu i obsługa wielu platform pozostają poza pierwszym zakresem.
+Survival bots, resource gathering, terrain adaptation, and multiple platforms are outside the initial scope.

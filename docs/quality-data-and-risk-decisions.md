@@ -1,12 +1,12 @@
-# Jakość i ryzyka
+# Quality and Risks
 
-Metryki oraz decyzje o danych i kosztach opisuje [decyzja 05](decisions/05-validation-data-and-cost.md). Ten plik zbiera kryteria oceny jakości produktu.
+Metrics and the data/fine-tuning plan are defined in [Decision 5](decisions/05-validation-data-and-cost.md). This page summarizes the product quality dimensions.
 
-## Oceniaj osobno
+## Evaluate separately
 
-- **Zgodność:** wymiary, wymagane pomieszczenia, cechy i bloki.
-- **Poprawność strukturalna:** elementy w granicach, połączone zgodnie z planem, bez oczywistych błędów.
-- **Jakość wizualna:** proporcje, elewacja, dach i paleta oceniane przez ludzi.
-- **Niezawodność:** preview, placement, anulowanie i odzyskiwanie po błędzie.
+- **Instruction adherence:** dimensions, required spaces or features, and materials.
+- **Structural validity:** components remain within bounds and connect as intended.
+- **Visual coherence:** proportions, facade, roof or top structure, and palette, rated by people.
+- **Operational reliability:** preview, placement, cancellation, and recovery from errors.
 
-Nie łącz tych wymiarów w jedną ocenę „jakości”. Zachowuj reprezentatywne porażki jako przypadki regresji i porównuj warianty na tym samym benchmarku. Do treningu lub retrieval używaj tylko danych o znanym pochodzeniu i prawach użycia.
+Do not combine these into one “quality” score. Keep representative failures as regression cases and compare variants on the same benchmark. Use only data with known provenance and rights for retrieval or fine-tuning.

@@ -1,26 +1,26 @@
-# Przepływ i architektura
+# Workflow and System Architecture
 
-Zakres MVP określa [decyzja 04](decisions/04-blueprint-and-scope.md), a docelową integrację [decyzja 02](decisions/02-mod-architecture.md).
+The MVP scope is defined in [Decision 4](decisions/04-blueprint-and-scope.md), and the target integration in [Decision 2](decisions/02-mod-architecture.md).
 
-## Przepływ danych
+## Data flow
 
-1. Użytkownik podaje opis i ograniczenia: wymiary, styl, paletę oraz wymagane elementy.
-2. Żądanie jest normalizowane; istotne konflikty wymagają doprecyzowania.
-3. Planner zwraca wersjonowany blueprint, nie listę tysięcy bloków ani wykonywalny kod.
-4. Walidator sprawdza schemat, limity, bloki i wymagania.
-5. Deterministyczny kompilator tworzy uporządkowane rozmieszczenia bloków.
-6. Użytkownik ogląda podgląd i zatwierdza zmianę świata.
-7. Wykonawca umieszcza bloki partiami; zadanie raportuje postęp i błędy.
+1. The user provides a request and constraints such as dimensions, style, palette, and required components.
+2. The system normalizes the request and asks about consequential conflicts.
+3. The planner returns a versioned blueprint, not thousands of block coordinates or executable code.
+4. The validator checks the schema, limits, block IDs, and required features.
+5. A deterministic compiler produces ordered block placements.
+6. The user reviews a preview and confirms any world changes.
+7. The executor places blocks in batches and reports progress or failures.
 
-## Granice komponentów
+## Component boundaries
 
-- **Planner:** interpretuje intencję; może być modelem zewnętrznym, lokalnym albo atrapą testową.
-- **Blueprint i walidator:** niezależne od dostawcy modelu i kodu świata, z twardymi limitami.
-- **Kompilator:** zaufany kod odpowiedzialny za geometrię, stany bloków i kolejność.
-- **Adapter świata:** eksport schematu w pierwszym wycinku, później serwerowa integracja Fabric.
+- **Planner:** interprets intent; it can be a base model, a fine-tuned model, or a deterministic test double.
+- **Blueprint and validator:** independent of model provider and world code, with strict resource limits.
+- **Compiler:** trusted code responsible for geometry, block states, and placement order.
+- **World adapter:** schematic export for the first vertical slice, followed by server-side Fabric integration.
 
-Wywołania sieciowe nie mogą blokować ticków gry. Model, importowany blueprint i współrzędne należy traktować jako niezaufane dane. Nigdy nie wykonuj kodu wygenerowanego przez model.
+Network calls must not block game ticks. Treat prompts, model output, imported blueprints, and coordinates as untrusted data. Never execute model-generated code.
 
-## Sekwencja prac
+## Development sequence
 
-Najpierw niezależny rdzeń i eksport struktury, potem planner LLM, a następnie in-game UI i serwerowa realizacja. Dzięki temu problemy geometrii można diagnozować bez uruchamiania moda.
+Build the independent core and export path first, then establish a base planner and fine-tune it against the benchmark. Add the in-game UI and server-side placement after the schema and geometry pipeline are stable. This keeps geometry issues diagnosable without launching the mod.

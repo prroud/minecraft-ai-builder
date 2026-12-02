@@ -1,29 +1,29 @@
 # Minecraft AI Builder
 
-Projekt narzędzia, które zamienia opis budynku na plan możliwy do zweryfikowania i zbudowania w Minecraft Java Edition.
+A Minecraft Java Edition tool that turns natural-language requests into validated, buildable architectural structures.
 
-## Kierunek MVP
+## Project direction
 
-- Małe domy o ograniczonych wymiarach i palecie bloków.
-- Model językowy tworzy wersjonowany blueprint architektoniczny; zaufany, deterministyczny kod waliduje go i rozwija do bloków.
-- Pierwszy pionowy wycinek działa poza grą i eksportuje strukturę do podglądu/testu. Integracja Fabric jest kolejnym etapem.
-- Budowanie w świecie wymaga podglądu, potwierdzenia, limitów i możliwości przerwania.
-- Bez trenowania własnego modelu w MVP.
+- The scope includes multiple architectural building types, not only houses. The initial system will support a bounded set of typologies and reusable architectural components before expanding further.
+- A language model produces a versioned architectural blueprint. Trusted deterministic code validates the plan and compiles it into block placements.
+- The first vertical slice runs outside the game and exports a structure for inspection. Fabric integration follows once the blueprint and geometry pipeline are stable.
+- Fine-tuning the blueprint planner is part of the planned development path. The schema, benchmark, and licensed examples should be established early so fine-tuning targets measured needs.
+- In-game construction requires preview, confirmation, limits, progress, and cancellation controls.
 
-## Dokumentacja
+## Documentation
 
-**Decyzje w `docs/decisions/` są źródłem aktualnych ustaleń.** Wszystkie są obecnie propozycjami do zatwierdzenia podczas implementacji.
+**The decision records in `docs/decisions/` are the source of project decisions.** They currently describe proposed baselines and should be updated as implementation choices are confirmed.
 
-- [Podejścia do generowania](docs/approaches.md) — porównanie reguł, szablonów i modeli.
-- [Zakres MVP i blueprint](docs/decisions/04-blueprint-and-scope.md)
-- [Platforma i wersja](docs/decisions/01-platform-and-version.md)
-- [Architektura i integracja](docs/decisions/02-mod-architecture.md)
-- [Umieszczanie bloków i cofanie](docs/decisions/03-incremental-building.md)
-- [Walidacja, ewaluacja, dane i koszty](docs/decisions/05-validation-data-and-cost.md)
-- [Krótki plan pierwszego wycinka](docs/next-steps.md)
+- [Generation approaches](docs/approaches.md) — rules, retrieval, and structured planning.
+- [MVP scope and blueprint contract](docs/decisions/04-blueprint-and-scope.md)
+- [Platform and Minecraft version](docs/decisions/01-platform-and-version.md)
+- [Architecture and world integration](docs/decisions/02-mod-architecture.md)
+- [Incremental building and undo](docs/decisions/03-incremental-building.md)
+- [Evaluation, data, and cost controls](docs/decisions/05-validation-data-and-cost.md)
+- [First vertical-slice plan](docs/next-steps.md)
 
-Materiały pomocnicze: [testowanie](docs/testing-and-evaluation.md), [integracja z grą](docs/game-integration.md), [zbieranie danych](docs/data-collection.md), [koszt i wykonalność treningu](docs/training-cost-and-feasibility.md).
+Supporting references: [testing and evaluation](docs/testing-and-evaluation.md), [game integration](docs/game-integration.md), [data collection](docs/data-collection.md), and [fine-tuning cost and feasibility](docs/training-cost-and-feasibility.md).
 
-## Następny rezultat
+## Next milestone
 
-Zbudować mały dom z ręcznie przygotowanego blueprintu, sprawdzić walidator i wygenerować plik struktury do inspekcji. Szczegóły i kryteria ukończenia: [docs/next-steps.md](docs/next-steps.md).
+Build and validate a representative structure from a hand-authored blueprint, then export it for inspection. The [first vertical-slice plan](docs/next-steps.md) defines the sequence and acceptance criteria.

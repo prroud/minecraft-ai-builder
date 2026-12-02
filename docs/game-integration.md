@@ -1,13 +1,13 @@
-# Integracja z Minecraft
+# Minecraft Integration
 
-Docelowa platforma i podział komponentów są opisane w [decyzji 01](decisions/01-platform-and-version.md) i [decyzji 02](decisions/02-mod-architecture.md). Plan pierwszego eksportu znajduje się w [next-steps.md](next-steps.md).
+The target platform and component boundaries are defined in [Decision 1](decisions/01-platform-and-version.md) and [Decision 2](decisions/02-mod-architecture.md). The first export milestone is in [next-steps.md](next-steps.md).
 
-## Etap prototypu
+## Prototype stage
 
-Kompilator eksportuje strukturę do uzgodnionego formatu, którą można obejrzeć w świecie testowym. Należy sprawdzić wymiary, orientację, stany bloków i semantykę początku struktury. Format jest częścią granicy kompatybilności, więc jego wersję oraz narzędzie importu trzeba zapisać.
+The compiler exports a structure to an agreed format for inspection in a test world. Verify dimensions, orientation, block states, and origin semantics. Record the format version and import tool because this is a compatibility boundary.
 
-## Etap Fabric
+## Fabric stage
 
-Mod zbiera prompt, pokazuje podgląd i status zadania. Zmiany świata wykonuje strona serwerowa po autoryzacji; wywołania modelu nie mogą blokować ticków. Umieszczanie odbywa się w ograniczonych partiach z anulowaniem i opcjonalnym undo.
+The mod captures the prompt, shows a preview, and reports job status. The server performs authorized world changes; model calls must not block game ticks. Placement runs in bounded batches with cancellation and optional undo.
 
-Klucze dostawcy nie mogą być osadzone w dystrybuowanym kliencie. Domyślnie wysyłaj tylko prompt i opcje potrzebne do planowania, bez zrzutów świata czy tożsamości gracza.
+Do not embed provider keys in a distributed client. By default, send only the prompt and planning options required; do not send world snapshots or player identity.

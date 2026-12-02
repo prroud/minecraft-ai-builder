@@ -1,13 +1,13 @@
-# Koszt i wykonalność treningu
+# Fine-Tuning Cost and Feasibility
 
-Decyzję o kosztach MVP opisuje [decyzja 05](decisions/05-validation-data-and-cost.md). Ten dokument podsumowuje, dlaczego trening nie jest częścią pierwszego wydania.
+The project fine-tuning plan and evaluation gates are defined in [Decision 5](decisions/05-validation-data-and-cost.md). This page summarizes the expected model-development path.
 
-## MVP bez treningu
+## Planned approach
 
-Użyj istniejącego modelu do utworzenia kompaktowego blueprintu, a geometrię generuj deterministycznym kodem. Koszt inferencji zależy od wybranego dostawcy, modelu, długości promptu, odpowiedzi i liczby prób; sprawdź aktualny cennik dopiero przy wyborze dostawcy i przygotowaniu budżetu.
+Use a general language model to establish a measurable baseline that maps prompts to compact architectural blueprints. Fine-tune the planner on curated prompt-to-blueprint examples once the schema is stable. Keep exact geometry, block-state construction, and safety enforcement in deterministic code.
 
-Trening wymaga stabilnej reprezentacji, danych z prawami użycia, normalizacji struktur, etykiet, podziału bez duplikatów, eksperymentów i ewaluacji. Dla generacji voxelowej dochodzą problemy reprezentacji rzadkiej geometrii i jakości przestrzennej.
+Fine-tuning requires a stable representation, licensed and normalized structures, high-quality labels, duplicate-safe data splits, experiments, and evaluation. Training cost includes data preparation, annotation, compute, model hosting, and maintenance. Inference cost depends on provider, model, prompt and response size, and retries; check current rates when preparing a budget.
 
-## Bramka decyzyjna
+## Evaluation gate
 
-Najpierw zmierz baseline i pogrupuj błędy. Fine-tuning rozważaj przy powtarzalnych błędach interpretacji, których przykłady mogą nauczyć. Błędy geometrii naprawiaj w kompilatorze; ograniczoną różnorodność rozwiązuj najpierw komponentami lub retrieval. Voxelowe generowanie ma sens dopiero po wykazaniu konkretnej luki przestrzennej i dostępności wiarygodnych danych.
+Measure baseline performance first so the fine-tuned model has a meaningful comparison. Use errors to improve the dataset and training objective when the planner misses requirements. Fix geometry failures in the compiler; use reusable components or retrieval when visual variety is limited. Treat voxel generation as a separate research direction requiring its own evidence and data plan.

@@ -1,15 +1,15 @@
-# Zakres produktu i UX
+# Product Scope and User Experience
 
-Zakres funkcjonalny MVP i kontrakt blueprintu są zdefiniowane w [decyzji 04](decisions/04-blueprint-and-scope.md). Ten dokument doprecyzowuje jedynie obietnicę dla użytkownika.
+The functional scope and blueprint contract are defined in [Decision 4](decisions/04-blueprint-and-scope.md). This page clarifies the user-facing promise.
 
-## Obietnica MVP
+## MVP promise
 
-Użytkownik opisuje mały dom, sprawdza znormalizowane wymagania, ogląda plan i zatwierdza jego wykonanie. Wynik jest interpretacją opisu; tekstowy prompt nie gwarantuje wiernej rekonstrukcji konkretnego budynku.
+The user describes an architectural structure, reviews the normalized requirements, previews the plan, and confirms construction. The initial release supports a bounded set of building typologies and reusable components. A text prompt produces an interpretation; it does not guarantee a faithful reconstruction of a specific building.
 
-## Zasady interakcji
+## Interaction principles
 
-- Jawne wymiary, paleta i wymagane elementy są twardymi ograniczeniami.
-- Przy nieistotnych brakach system stosuje widoczne domyślne wartości; przy sprzecznych wymaganiach prosi o korektę.
-- Przed zmianą świata pokazuje obrys, liczbę bloków i wpływ na zajęte miejsca.
-- Użytkownik może anulować pracę; cofanie jest dostępne tylko wtedy, gdy zapisano poprzednie stany bloków.
-- Edycja naturalnojęzykowa już istniejących budynków jest poza MVP.
+- Explicit dimensions, palette, and required features are hard constraints.
+- Apply visible defaults for minor omissions; ask for changes when requirements conflict.
+- Before changing the world, show the bounds, block count, and impact on occupied positions.
+- Let the user cancel; undo is available only when prior block states were captured.
+- Natural-language editing of arbitrary existing structures is outside the MVP.

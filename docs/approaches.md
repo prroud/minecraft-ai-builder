@@ -1,106 +1,82 @@
 # Generation Approaches
 
-This document compares practical ways to turn a natural-language building request into a Minecraft structure. The approaches can be combined; they are not mutually exclusive.
+This document compares ways to turn natural-language requests into Minecraft architecture. The approaches can be combined.
 
-## 1. Rule-based procedural generation
+## 1. Deterministic procedural generation
 
-A conventional program interprets a compact building specification and constructs geometry using explicit rules. For example, a house generator can choose a footprint, create a foundation and walls, place windows at regular intervals, and select a roof generator based on the requested style. A language model may optionally translate free-form text into parameters, while the geometry itself remains deterministic.
+A program interprets a compact building specification and constructs geometry from explicit rules. For example, a typology can define a footprint, levels, structural supports, facade openings, and a roof or upper silhouette. A language model can translate free-form text into parameters, while the geometry remains deterministic.
 
 **Advantages**
 
 - Predictable output and straightforward debugging.
 - Easy to enforce dimensions, palettes, structural constraints, and safety limits.
-- No model training is required; generation can run locally and cheaply.
-- A small number of reusable primitives can produce many variations.
+- Reusable components support multiple typologies and variations.
+- Geometry failures can be fixed directly in code.
 
 **Disadvantages**
 
 - Results can look repetitive or formulaic.
-- Supporting a new architectural feature requires implementing rules for it.
-- Natural-language interpretation still needs either carefully designed parsing or an LLM.
-- Detailed fictional buildings are hard to represent with a small fixed template library.
+- New architectural features require implementing and evaluating new rules.
+- Detailed or unusual designs are difficult to express with a small fixed component library.
 
-**Good fit:** a first playable prototype, constrained building categories, or a dependable geometry layer beneath more flexible planning.
+**Good fit:** the geometry and validation layer in every MVP approach.
 
 ## 2. Template retrieval and adaptation
 
-The system searches a curated collection of templates or schematics, selects a close match, then adapts dimensions, materials, orientation, or details. Search can use tags and metadata first; embeddings or an LLM can help map a prompt to the catalog.
+The system searches a curated collection of structures or components, selects a close match, then adapts dimensions, materials, orientation, or details. Tags and metadata can support retrieval; embeddings or a language model can map prompts to the catalog.
 
 **Advantages**
 
-- High visual quality when the catalog contains a suitable structure.
-- Easier to preserve architectural coherence than generating every block independently.
-- Existing schematics can provide useful examples and reusable substructures.
-- Adaptations such as recoloring or scaling can be implemented deterministically.
+- Preserves architectural coherence when the catalog contains a suitable example.
+- Provides reusable structures and components across supported typologies.
+- Recoloring and other bounded adaptations can be deterministic.
 
 **Disadvantages**
 
-- Quality and variety are bounded by catalog coverage.
-- Scaling a structure may distort proportions, rooms, stairs, and functional blocks.
-- Licensing, attribution, format compatibility, and Minecraft-version metadata must be managed.
-- A close match may still fail unusual constraints in the prompt.
+- Quality and variety depend on catalog coverage.
+- Scaling may distort proportions, spaces, stairs, and functional blocks.
+- Licensing, attribution, format compatibility, and game-version metadata must be managed.
 
-**Good fit:** recognizable building families, examples for retrieval-augmented generation, and a hybrid system that uses templates as starting points.
+**Good fit:** an addition for recognizable building families or for improving variety after the baseline is measured.
 
-## 3. LLM-generated structured blueprint
+## 3. Fine-tuned language model for structured blueprints
 
-A general-purpose language model converts the prompt into a bounded, machine-readable plan. The plan can describe dimensions, floors, rooms, materials, facade features, roof type, and relationships between components. A deterministic compiler then turns that plan into blocks. The model should describe architecture at a useful level of abstraction, rather than emit an enormous list of individual block coordinates.
+A language model converts the prompt and bounded options into a versioned architectural plan. The blueprint can describe dimensions, levels, spaces, materials, facade features, roof type, and component relationships. Fine-tuning on curated prompt-to-blueprint examples adapts the planner to the project schema and supported typologies. A deterministic compiler then derives blocks.
 
 **Advantages**
 
-- Strong at interpreting varied wording, style requests, and combinations of constraints.
-- Avoids training a domain-specific model for an initial release.
-- Structured output can be validated and corrected before it reaches the world.
-- The planner and block-placement implementation can evolve independently.
+- Handles varied wording, styles, and combinations of requirements.
+- Fine-tuning can align output with the project schema and recurring architectural patterns.
+- Structured output can be validated and corrected before reaching the world.
+- Planner and block-placement implementation evolve independently.
 
 **Disadvantages**
 
 - Plans can be inconsistent, incomplete, or geometrically impossible.
-- Large coordinate-level outputs consume tokens and are more error-prone.
+- Data quality, licensing, schema stability, and evaluation directly affect fine-tuning quality.
 - Results can vary between runs and depend on model availability and latency.
-- A model may not know exact Minecraft block identifiers, states, or version-specific behavior unless constrained.
+- The model may not know version-specific block IDs or states unless constrained.
 
-**Good fit:** the recommended MVP approach, paired with a strict schema, procedural geometry, validation, and a preview/approval step.
+**Good fit:** the planned blueprint-planning approach, paired with a strict schema, deterministic geometry, validation, and preview.
 
-## 4. LLM-generated construction code
+## 4. Constrained construction tools
 
-The model writes a small program or calls a limited set of geometry tools (for example, `make_room`, `add_gable_roof`, or `place_window_row`). The program is executed in a sandbox or interpreted by a restricted command runner to create the structure.
-
-**Advantages**
-
-- Can express composition and conditional detail more flexibly than a flat blueprint.
-- Reusable operations can make plans shorter and easier to inspect.
-- Fits naturally with a tool-calling agent that plans, inspects, and revises.
-
-**Disadvantages**
-
-- Executing arbitrary generated code is unsafe; unrestricted code execution should be avoided.
-- Programs may loop excessively, exceed bounds, or call tools in invalid orders.
-- Debugging a generated program adds complexity to an already probabilistic system.
-- A restricted domain-specific language still needs to be designed and maintained.
-
-**Good fit:** a later iteration using a small declarative DSL or allowlisted geometry tools, not arbitrary Python/Java execution.
-
-## 5. Direct voxel generation by a trained model
-
-A 3D generative model predicts a voxel grid, sparse set of blocks, or sequence of structure tokens from text or a latent representation. Models can include autoregressive transformers, voxel diffusion, or a learned latent representation. Minecraft-specific research has explored both LLM-to-intermediate-representation pipelines and learned voxel generation.
+The planner selects from allowlisted operations such as `make_room`, `add_gable_roof`, or `place_window_row`. The operations are interpreted by trusted code; unrestricted generated programs are never executed.
 
 **Advantages**
 
-- Can learn spatial patterns and produce forms that are not explicitly encoded as rules.
-- Potentially offers a distinctive research contribution if the dataset and evaluation are strong.
-- A compact model may eventually generate offline without per-request API calls.
+- Can express composition and conditional details compactly.
+- Reusable operations make plans easier to inspect and revise.
+- Fits a later tool-calling planner that can refine a design.
 
 **Disadvantages**
 
-- Requires a large, normalized dataset and significant data engineering.
-- Three-dimensional outputs are large and sparse; naive grids waste capacity on air.
-- Structural validity, interiors, block states, and fine prompt adherence are difficult.
-- Training and evaluation are substantially more involved than using a general LLM.
-- An impressive model result is not guaranteed even after substantial compute and data work.
+- Requires a carefully bounded domain-specific interface.
+- Invalid operation order or arguments still need validation.
+- Adds debugging complexity compared with a declarative blueprint.
 
-**Good fit:** a research extension once a baseline exists and there is a concrete failure mode that learned voxel generation could address.
+**Good fit:** a later iteration if evaluation shows that structured blueprints are too restrictive.
 
 ## Recommended progression
 
-Start with an LLM that emits a constrained architectural specification, then use deterministic generators and validators to produce the blocks. Add retrieval from a licensed schematic/template catalog if coherence or recognizable styles are weak. Consider fine-tuning or voxel generation only after building a benchmark and collecting examples that demonstrate a clear need.
+Build the blueprint schema, deterministic compiler, and benchmark first. Establish a base-planner baseline, curate licensed prompt-to-blueprint data, and fine-tune the planner against the supported typologies. Add retrieval or new procedural components when evaluation identifies a quality gap. Keep direct voxel generation as a separate research direction rather than a dependency of the initial product.

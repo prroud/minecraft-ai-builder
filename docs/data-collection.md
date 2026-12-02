@@ -1,12 +1,17 @@
-# Dane do generowania i ewaluacji
+# Data for Generation and Fine-Tuning
 
-Plan danych dla MVP znajduje się w [decyzji 05](decisions/05-validation-data-and-cost.md). Najpierw zbieraj materiał do benchmarku i testów; nie buduj dużego zbioru treningowego przed wykazaniem konkretnej potrzeby.
+The project data plan is defined in [Decision 5](decisions/05-validation-data-and-cost.md). Build the benchmark and a carefully licensed fine-tuning dataset around the blueprint representation and supported architectural typologies.
 
-## Minimalne metadane struktury
+## Minimum structure metadata
 
-- pochodzenie, autor i licencja/warunki użycia;
-- wersja gry, format źródłowy, narzędzie konwersji i ostrzeżenia;
-- wymiary, orientacja, paleta, stany bloków oraz typowe cechy architektoniczne;
-- prompt i oczekiwane twarde ograniczenia, jeśli struktura jest przykładem benchmarkowym.
+- provenance, creator, license, and permitted uses;
+- Minecraft version, source format, conversion tool, and warnings;
+- dimensions, orientation, palette, block states, and architectural features;
+- building typology and component labels;
+- prompt and expected hard constraints for benchmark examples.
 
-Zachowuj oryginały oddzielnie od znormalizowanych kopii. Wykrywaj duplikaty, sprawdzaj próbki wizualnie i dziel zbiór według źródła lub rodziny budynków, by podobne przykłady nie przeciekały między treningiem a testem. Publiczny dostęp do pliku nie oznacza prawa do redystrybucji ani trenowania.
+Keep original files separate from normalized copies. Detect duplicates, visually inspect samples, and split by source or building family so close variants do not leak across training and evaluation. Public availability does not grant permission to redistribute or train on a structure.
+
+## Fine-tuning examples
+
+Pair prompts with validated, compact blueprints rather than raw block dumps. Record whether labels are human-authored, model-generated, or repaired. Preserve the original output and each correction with its reason; exclude ambiguous or low-quality pairs. Keep a held-out test set untouched while tuning prompts, compiler rules, and training data.
