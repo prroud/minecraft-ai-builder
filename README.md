@@ -26,4 +26,4 @@ Supporting references: [testing and evaluation](docs/testing-and-evaluation.md),
 
 ## Next milestone
 
-Build and validate a representative structure from a hand-authored blueprint, then export it for inspection. The [first vertical-slice plan](docs/next-steps.md) defines the sequence and acceptance criteria.
+The first implementation is a standalone Python prototype: generate a structure file from a hand-authored blueprint, then inspect it in a test world. See [Python prototype](docs/python-prototype.md) for setup and use. The [first vertical-slice plan](docs/next-steps.md) defines the broader sequence and acceptance criteria.
