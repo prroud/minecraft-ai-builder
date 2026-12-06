@@ -7,11 +7,12 @@ Go from a blueprint to an inspectable architectural structure without depending 
 ## Sequence
 
 1. **Define the blueprint contract** — complete. Schema v2 is frozen in `schemas/blueprint-v2.schema.json`; it covers the current cabin and open pavilion compiler, with semantic constraints in the Python validator.
-2. **Implement the validator and geometry** — the initial Python implementation checks the schema and bounds, then compiles a deterministic floor, walls, door, windows, and flat roof.
-3. **Export the structure** — the current exporter writes Java structure NBT; usage and import steps are in [Python prototype](python-prototype.md).
-4. **Inspect it in a test world** — confirmed by the user for `build/pavilion.nbt` and `build/open-pavilion.nbt`; exact game version and visual notes are not recorded.
-5. **Run the geometry benchmark** — implemented for cabins and pavilions at multiple sizes and palettes, with invalid blueprint regression fixtures. See [geometry benchmark](benchmark.md). Add prompt cases after a planner is introduced.
-6. **Prepare the fine-tuning dataset** — curate licensed structures and prompt-to-blueprint examples, including splits and evaluation labels. Fine-tune and compare against the measured base planner.
+2. **Prepare the prompt benchmark** — fixed development and held-out cases now cover supported requirements, soft style choices, missing information, conflicting constraints, and unsupported features. See [prompt benchmark](prompt-benchmark.md).
+3. **Implement the validator and geometry** — the initial Python implementation checks the schema and bounds, then compiles a deterministic floor, walls, door, windows, and flat roof.
+4. **Export the structure** — the current exporter writes Java structure NBT; usage and import steps are in [Python prototype](python-prototype.md).
+5. **Inspect it in a test world** — confirmed by the user for `build/pavilion.nbt` and `build/open-pavilion.nbt`; exact game version and visual notes are not recorded.
+6. **Run the geometry benchmark** — implemented for cabins and pavilions at multiple sizes and palettes, with invalid blueprint regression fixtures. See [geometry benchmark](benchmark.md).
+7. **Measure and fine-tune the planner** — first evaluate a base model on the fixed prompt benchmark, then curate separate licensed training examples and compare the fine-tuned model on the untouched holdout.
 
 ## Acceptance criteria
 

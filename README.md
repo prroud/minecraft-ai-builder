@@ -28,6 +28,8 @@ The Python prototype supports cabins and open pavilions, including optional cabi
 
 The first prompt planner is scoped to the frozen [blueprint schema v2](schemas/blueprint-v2.schema.json); its supported features and exclusions are recorded in [MVP scope and blueprint contract](docs/decisions/04-blueprint-and-scope.md).
 
+The prompt-to-blueprint cases, held-out split, and planner response envelope are described in [prompt benchmark](docs/prompt-benchmark.md).
+
 ## Next milestone
 
 The first implementation is a standalone Python prototype: generate a structure file from a hand-authored blueprint, then inspect it in a test world. See [Python prototype](docs/python-prototype.md) for setup and use. The [first vertical-slice plan](docs/next-steps.md) defines the broader sequence and acceptance criteria.
