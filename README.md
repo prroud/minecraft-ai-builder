@@ -24,6 +24,8 @@ A Minecraft Java Edition tool that turns natural-language requests into validate
 
 Supporting references: [testing and evaluation](docs/testing-and-evaluation.md), [game integration](docs/game-integration.md), [data collection](docs/data-collection.md), and [fine-tuning cost and feasibility](docs/training-cost-and-feasibility.md).
 
+The Python prototype supports cabins and open pavilions, including optional cabin levels, room dividers, and flat or gable roofs. The current deterministic geometry and validator regression checks are described in [geometry benchmark](docs/benchmark.md).
+
 ## Next milestone
 
 The first implementation is a standalone Python prototype: generate a structure file from a hand-authored blueprint, then inspect it in a test world. See [Python prototype](docs/python-prototype.md) for setup and use. The [first vertical-slice plan](docs/next-steps.md) defines the broader sequence and acceptance criteria.

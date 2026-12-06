@@ -12,6 +12,8 @@ python -m mc_builder examples/pavilion.json --output build/pavilion.nbt
 
 The blueprint is the project's first concrete contract: coordinates start at `(0, 0, 0)`, dimensions are X/Y/Z, Y=0 is the floor, the door is on the north (Z=0) face, windows are centered on the two side walls, and the roof is a flat cap. The prototype currently supports a deliberately small list of vanilla materials and structures from 5×4×5 through 32×24×32 blocks, capped at 16,384 volume.
 
+Optional blueprint fields include `levels` (1–4, cabins only), `room_dividers` (interior X coordinates, cabins only), and `roof_shape` (`flat` or stepped `gable`). See `examples/cabin-gabled.json` for a combined example.
+
 ## Load in a Java world
 
 Copy the output to the target world's generated structure directory:
@@ -26,4 +28,4 @@ The exporter currently targets Minecraft Java 26.3's data version 5023 and its l
 
 ## Current limits
 
-This is a geometry and export prototype, not a mod or AI planner. The roof is flat, windows are full glass blocks, the material palette is allowlisted in code, and the output has not yet been visually inspected in-game. The next useful iteration is to load the file in a test world, note geometry or compatibility issues, and then expand the blueprint schema from observed needs.
+This is a geometry and export prototype, not a mod or AI planner. The current schema supports flat or stepped gable roofs, up to four levels, and optional interior room dividers for cabins. Windows are full glass blocks and the material palette is allowlisted in code. The user has confirmed that both `build/pavilion.nbt` and `build/open-pavilion.nbt` load correctly in a Minecraft world; the exact game version and visual review details were not recorded. The [geometry benchmark](benchmark.md) covers the compiler and invalid blueprint regression cases.
