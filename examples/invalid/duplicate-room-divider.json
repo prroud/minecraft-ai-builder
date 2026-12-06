@@ -1,7 +1,21 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "name": "invalid_partition",
-  "size": {"x": 9, "y": 5, "z": 7},
-  "materials": {"floor": "minecraft:oak_planks", "wall": "minecraft:oak_planks", "roof": "minecraft:stone_bricks", "door": "minecraft:oak_door", "window": "minecraft:glass"},
-  "room_dividers": [2, 2]
+  "size": {
+    "x": 9,
+    "y": 5,
+    "z": 7
+  },
+  "materials": {
+    "floor": "minecraft:oak_planks",
+    "wall": "minecraft:oak_planks",
+    "roof": "minecraft:stone_bricks",
+    "door": "minecraft:oak_door",
+    "window": "minecraft:glass"
+  },
+  "room_dividers": [
+    2,
+    2
+  ],
+  "type": "cabin"
 }

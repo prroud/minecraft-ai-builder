@@ -23,4 +23,4 @@ It also checks type-specific geometry and confirms malformed blueprints are reje
 - **Cabin:** optional interior levels, room dividers, and flat or gable roof profiles.
 - **Both:** complete floor, expected roof shape, and bounded, unique placements.
 
-The valid cases cover both initial types at multiple sizes and material palettes, including a two-level gabled cabin with a divider. Invalid fixtures cover excessive levels, an unsupported roof type, and duplicate room dividers. This benchmark measures compiler correctness and validator regressions. It does not measure AI prompt quality yet; prompt-to-blueprint cases can be added after a planner is introduced.
+The valid cases cover both initial types at multiple sizes and material palettes, including a two-level gabled cabin with a divider. Invalid fixtures cover excessive levels, unsupported roof types, duplicate room dividers, the retired schema v1, and unknown fields. This benchmark measures compiler correctness and validator regressions. It does not measure AI prompt quality; that belongs in the prompt benchmark planned as the next project step.

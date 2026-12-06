@@ -6,7 +6,7 @@ Go from a blueprint to an inspectable architectural structure without depending 
 
 ## Sequence
 
-1. **Define the blueprint contract** — schema version, dimensions, palette, openings, roof/covering, and orientation. The first concrete JSON example is in `examples/pavilion.json`.
+1. **Define the blueprint contract** — complete. Schema v2 is frozen in `schemas/blueprint-v2.schema.json`; it covers the current cabin and open pavilion compiler, with semantic constraints in the Python validator.
 2. **Implement the validator and geometry** — the initial Python implementation checks the schema and bounds, then compiles a deterministic floor, walls, door, windows, and flat roof.
 3. **Export the structure** — the current exporter writes Java structure NBT; usage and import steps are in [Python prototype](python-prototype.md).
 4. **Inspect it in a test world** — confirmed by the user for `build/pavilion.nbt` and `build/open-pavilion.nbt`; exact game version and visual notes are not recorded.

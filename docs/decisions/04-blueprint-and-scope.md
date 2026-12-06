@@ -1,7 +1,14 @@
 # Decision 4: MVP Scope and Blueprint Contract
 
-**Status:** Proposed MVP contract  
-**Decision:** Support a bounded range of architectural structures using a versioned, high-level blueprint. A language model plans architectural intent; deterministic code expands it into blocks.
+**Status:** Current first-planner contract (schema v2)
+
+**Decision:** The first planner emits the bounded JSON contract in [`schemas/blueprint-v2.schema.json`](../../schemas/blueprint-v2.schema.json). It supports cabins and open pavilions, bounded dimensions, allowlisted role-based materials, flat or gable roofs, and cabin levels and X-axis room dividers. Deterministic code validates the plan and expands it into blocks.
+
+## First planner boundary
+
+The first planner may choose only fields represented by schema v2. The cabin has one centered north-facing door and centered side windows; the pavilion has four corner supports and open sides. A cabin may have one to four levels and interior dividers at X coordinates. Roofs are flat or stepped gables. Building names are labels and do not request exact replicas.
+
+Schema v2 deliberately excludes arbitrary orientation, arbitrary room layouts, stairs, interior furnishing, facade decorations, free-form block states, and block-by-block coordinates. It also has no style field: style words may inform choices among supported options, but must not be emitted as extra blueprint fields. Unsupported hard requirements must be reported for clarification rather than silently discarded. Change the schema version before adding new generated fields or changing these meanings.
 
 ## MVP building scope
 
@@ -33,6 +40,8 @@ The planner returns architectural intent, not arbitrary executable code and not 
 - required features and notes about soft style preferences.
 
 The deterministic compiler derives exact coordinates and block states. It owns rotations, block-state construction, paired blocks, bounds, placement ordering, and material fallback policy.
+
+For schema v2, the supported fields and exact material allowlists are defined by the machine-readable [JSON Schema](../../schemas/blueprint-v2.schema.json). The Python validator additionally enforces cross-field rules that JSON Schema does not express here, including volume caps, divider positions relative to width, and enough height for the selected roof and levels. Unknown fields and schema versions other than 2 are rejected.
 
 ## Hard constraints versus preferences
 

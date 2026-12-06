@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "name": "starter_pavilion",
   "size": {
     "x": 9,
@@ -12,5 +12,6 @@
     "roof": "minecraft:stone_bricks",
     "door": "minecraft:oak_door",
     "window": "minecraft:glass"
-  }
+  },
+  "type": "cabin"
 }

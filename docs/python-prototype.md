@@ -10,7 +10,7 @@ From the repository root:
 python -m mc_builder examples/pavilion.json --output build/pavilion.nbt
 ```
 
-The blueprint is the project's first concrete contract: coordinates start at `(0, 0, 0)`, dimensions are X/Y/Z, Y=0 is the floor, the door is on the north (Z=0) face, windows are centered on the two side walls, and the roof is a flat cap. The prototype currently supports a deliberately small list of vanilla materials and structures from 5×4×5 through 32×24×32 blocks, capped at 16,384 volume.
+The planner contract is frozen at [blueprint schema v2](../schemas/blueprint-v2.schema.json): coordinates start at `(0, 0, 0)`, dimensions are X/Y/Z, Y=0 is the floor, the door is on the north (Z=0) face, and windows are centered on the two side walls. The prototype currently supports a deliberately small list of vanilla materials and structures from 5×4×5 through 32×24×32 blocks, capped at 16,384 volume. Version 1 is rejected so training examples cannot mix different contracts.
 
 Optional blueprint fields include `levels` (1–4, cabins only), `room_dividers` (interior X coordinates, cabins only), and `roof_shape` (`flat` or stepped `gable`). See `examples/cabin-gabled.json` for a combined example.
 

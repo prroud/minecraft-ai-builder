@@ -42,6 +42,7 @@ MATERIAL_BLOCKS = {
     "window": WINDOW_BLOCKS,
 }
 ID_PATTERN = re.compile(r"^[a-z0-9_.-]+:[a-z0-9_./-]+$")
+ROOT_FIELDS = {"schema_version", "name", "type", "size", "materials", "roof_shape", "levels", "room_dividers"}
 
 
 @dataclass(frozen=True)
@@ -75,11 +76,14 @@ def load_blueprint(path: Path) -> Blueprint:
         raise ValueError(f"Could not read blueprint {path}: {exc}") from exc
     if not isinstance(raw, dict):
         raise ValueError("Blueprint root must be a JSON object")
+    unknown_root = set(raw) - ROOT_FIELDS
+    if unknown_root:
+        raise ValueError(f"Unknown blueprint field(s): {', '.join(sorted(unknown_root))}")
     schema_version = raw.get("schema_version")
-    if isinstance(schema_version, bool) or schema_version != 1:
-        raise ValueError("Unsupported schema_version; expected 1")
+    if isinstance(schema_version, bool) or schema_version != 2:
+        raise ValueError("Unsupported schema_version; expected 2")
 
-    building_type = raw.get("type", "cabin")
+    building_type = raw.get("type")
     if not isinstance(building_type, str) or building_type not in {"cabin", "pavilion"}:
         raise ValueError("'type' must be 'cabin' or 'pavilion'")
     roof_shape = raw.get("roof_shape", "flat")
@@ -92,6 +96,8 @@ def load_blueprint(path: Path) -> Blueprint:
     materials = raw.get("materials")
     if not isinstance(size, dict) or not isinstance(materials, dict):
         raise ValueError("Blueprint needs 'size' and 'materials' objects")
+    if set(size) != {"x", "y", "z"}:
+        raise ValueError("'size' must contain exactly x, y, and z")
 
     name = raw.get("name")
     if not isinstance(name, str) or not name.strip():
@@ -122,7 +128,13 @@ def load_blueprint(path: Path) -> Blueprint:
     if any(value < 2 or value > x - 3 for value in dividers) or len(set(dividers)) != len(dividers):
         raise ValueError("Room divider x coordinates must be unique and leave space on both sides")
 
-    required = ("floor", "roof", "wall", "door", "window") if building_type == "cabin" else ("floor", "roof", "support")
+    required = ("floor", "wall", "roof", "door", "window") if building_type == "cabin" else ("floor", "roof", "support")
+    unknown_materials = set(materials) - set(required)
+    if unknown_materials:
+        raise ValueError(f"Unsupported material role(s) for {building_type}: {', '.join(sorted(unknown_materials))}")
+    missing_materials = set(required) - set(materials)
+    if missing_materials:
+        raise ValueError(f"Missing required material role(s): {', '.join(sorted(missing_materials))}")
     resolved: dict[str, Optional[str]] = {key: None for key in MATERIAL_BLOCKS}
     for key in required:
         block_id = materials.get(key)

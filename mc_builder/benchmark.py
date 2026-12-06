@@ -17,6 +17,8 @@ INVALID_CASES = [
     ("too-many-levels", "levels' must be between 1 and 4"),
     ("unsupported-roof", "'roof_shape' must be 'flat' or 'gable'"),
     ("duplicate-room-divider", "Room divider x coordinates must be unique"),
+    ("schema-v1", "Unsupported schema_version; expected 2"),
+    ("unknown-blueprint-field", "Unknown blueprint field(s): style"),
 ]
 
 

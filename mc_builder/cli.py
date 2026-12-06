@@ -12,7 +12,7 @@ from .nbt import write_structure
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Compile a Minecraft building blueprint to Java structure NBT.")
-    parser.add_argument("blueprint", type=Path, help="Path to schema-version 1 JSON blueprint")
+    parser.add_argument("blueprint", type=Path, help="Path to schema-version 2 JSON blueprint")
     parser.add_argument("--output", type=Path, default=Path("build/pavilion.nbt"), help="Output .nbt path")
     args = parser.parse_args()
 

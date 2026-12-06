@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minecraft-ai-builder.invalid/schemas/blueprint-v2.schema.json",
+  "title": "Minecraft AI Builder blueprint v2",
+  "description": "Stable input contract for the first prompt planner. Semantic relationships are additionally checked by mc_builder.blueprint.",
+  "type": "object",
+  "required": ["schema_version", "name", "type", "size", "materials"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 2},
+    "name": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "type": {"enum": ["cabin", "pavilion"]},
+    "size": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "additionalProperties": false,
+      "properties": {
+        "x": {"type": "integer", "minimum": 5, "maximum": 32},
+        "y": {"type": "integer", "minimum": 4, "maximum": 24},
+        "z": {"type": "integer", "minimum": 5, "maximum": 32}
+      }
+    },
+    "materials": {"type": "object"},
+    "roof_shape": {"enum": ["flat", "gable"], "default": "flat"},
+    "levels": {"type": "integer", "minimum": 1, "maximum": 4, "default": 1},
+    "room_dividers": {
+      "type": "array",
+      "items": {"type": "integer", "minimum": 2},
+      "uniqueItems": true,
+      "default": []
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"type": {"const": "cabin"}}, "required": ["type"]},
+      "then": {
+        "properties": {
+          "materials": {
+            "required": ["floor", "wall", "roof", "door", "window"],
+            "additionalProperties": false,
+            "properties": {
+              "floor": {"enum": ["minecraft:oak_planks", "minecraft:spruce_planks", "minecraft:birch_planks"]},
+              "wall": {"enum": ["minecraft:oak_planks", "minecraft:spruce_planks", "minecraft:birch_planks", "minecraft:stone_bricks", "minecraft:cobblestone", "minecraft:oak_log", "minecraft:spruce_log"]},
+              "roof": {"enum": ["minecraft:oak_planks", "minecraft:spruce_planks", "minecraft:birch_planks", "minecraft:stone_bricks", "minecraft:cobblestone", "minecraft:oak_log", "minecraft:spruce_log"]},
+              "door": {"enum": ["minecraft:oak_door", "minecraft:spruce_door", "minecraft:birch_door"]},
+              "window": {"const": "minecraft:glass"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"type": {"const": "pavilion"}}, "required": ["type"]},
+      "then": {
+        "properties": {
+          "materials": {
+            "required": ["floor", "roof", "support"],
+            "additionalProperties": false,
+            "properties": {
+              "floor": {"enum": ["minecraft:oak_planks", "minecraft:spruce_planks", "minecraft:birch_planks"]},
+              "roof": {"enum": ["minecraft:oak_planks", "minecraft:spruce_planks", "minecraft:birch_planks", "minecraft:stone_bricks", "minecraft:cobblestone", "minecraft:oak_log", "minecraft:spruce_log"]},
+              "support": {"enum": ["minecraft:oak_log", "minecraft:spruce_log", "minecraft:stone_bricks"]}
+            }
+          },
+          "levels": {"const": 1},
+          "room_dividers": {"maxItems": 0}
+        }
+      }
+    }
+  ]
+}
