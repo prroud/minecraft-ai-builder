@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "birch_pavilion_wide",
+  "type": "pavilion",
+  "size": {
+    "x": 13,
+    "y": 6,
+    "z": 9
+  },
+  "materials": {
+    "floor": "minecraft:birch_planks",
+    "support": "minecraft:spruce_log",
+    "roof": "minecraft:stone_bricks"
+  }
+}

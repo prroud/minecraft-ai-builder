@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "open_pavilion",
+  "type": "pavilion",
+  "size": {
+    "x": 9,
+    "y": 5,
+    "z": 7
+  },
+  "materials": {
+    "floor": "minecraft:oak_planks",
+    "support": "minecraft:oak_log",
+    "roof": "minecraft:stone_bricks"
+  }
+}

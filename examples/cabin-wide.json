@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "spruce_cabin_wide",
+  "type": "cabin",
+  "size": {
+    "x": 11,
+    "y": 6,
+    "z": 9
+  },
+  "materials": {
+    "floor": "minecraft:spruce_planks",
+    "wall": "minecraft:spruce_planks",
+    "roof": "minecraft:cobblestone",
+    "door": "minecraft:spruce_door",
+    "window": "minecraft:glass"
+  }
+}

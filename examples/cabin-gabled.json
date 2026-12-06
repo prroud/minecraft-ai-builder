@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "two_room_gabled_cabin",
+  "type": "cabin",
+  "size": {"x": 11, "y": 8, "z": 9},
+  "levels": 2,
+  "room_dividers": [5],
+  "roof_shape": "gable",
+  "materials": {
+    "floor": "minecraft:spruce_planks",
+    "wall": "minecraft:spruce_planks",
+    "roof": "minecraft:cobblestone",
+    "door": "minecraft:spruce_door",
+    "window": "minecraft:glass"
+  }
+}
