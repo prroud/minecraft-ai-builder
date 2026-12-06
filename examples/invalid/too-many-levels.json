@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "name": "too_tall",
+  "size": {"x": 9, "y": 5, "z": 7},
+  "materials": {"floor": "minecraft:oak_planks", "wall": "minecraft:oak_planks", "roof": "minecraft:stone_bricks", "door": "minecraft:oak_door", "window": "minecraft:glass"},
+  "levels": 5
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "cabin-starter",
+    "blueprint": "../examples/pavilion.json",
+    "type": "cabin",
+    "size": [9, 5, 7],
+    "blocks": 210
+  },
+  {
+    "id": "cabin-spruce-wide",
+    "blueprint": "../examples/cabin-wide.json",
+    "type": "cabin",
+    "size": [11, 6, 9],
+    "blocks": 342
+  },
+  {
+    "id": "open-pavilion-starter",
+    "blueprint": "../examples/open-pavilion.json",
+    "type": "pavilion",
+    "size": [9, 5, 7],
+    "blocks": 138
+  },
+  {
+    "id": "open-pavilion-wide",
+    "blueprint": "../examples/pavilion-wide.json",
+    "type": "pavilion",
+    "size": [13, 6, 9],
+    "blocks": 250
+  },
+  {
+    "id": "two-level-gabled-cabin",
+    "blueprint": "../examples/cabin-gabled.json",
+    "type": "cabin",
+    "size": [11, 8, 9],
+    "blocks": 469
+  }
+]
