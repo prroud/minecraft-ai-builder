@@ -17,12 +17,12 @@ The blueprint is the project's first concrete contract: coordinates start at `(0
 Copy the output to the target world's generated structure directory:
 
 ```text
-.minecraft/saves/<world>/generated/minecraft/structures/pavilion.nbt
+.minecraft/saves/<world>/generated/minecraft/structure/pavilion.nbt
 ```
 
 In a creative world with cheats enabled, give yourself a structure block (`/give @s minecraft:structure_block`), place it, choose **Load**, enter `minecraft:pavilion`, then press **Load**. The structure origin corresponds to the structure block's position. Use a disposable world for the first inspection.
 
-The exporter currently targets Minecraft Java 26.3's data version 5023. Recheck that value if the selected Minecraft version changes.
+The exporter currently targets Minecraft Java 26.3's data version 5023 and its lowercase block-state palette fields (`id` and `properties`). Recheck these details if the selected Minecraft version changes.
 
 ## Current limits
 

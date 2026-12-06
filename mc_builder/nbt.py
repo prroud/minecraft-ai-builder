@@ -51,12 +51,13 @@ def write_structure(path: Path, size: tuple[int, int, int], blocks: list[Block],
 
     palette_payload = bytearray()
     for name, properties in palette_keys:
-        fields = bytearray(_string_tag("Name", name))
+        # Minecraft Java 26.3 uses the lowercase Block State field names.
+        fields = bytearray(_string_tag("id", name))
         if properties:
             props = bytearray()
             for key, value in properties:
                 props.extend(_string_tag(key, value))
-            fields.extend(_tag_header(TAG_COMPOUND, "Properties"))
+            fields.extend(_tag_header(TAG_COMPOUND, "properties"))
             fields.extend(_compound_payload(bytes(props)))
         palette_payload.extend(_compound_payload(bytes(fields)))
 
