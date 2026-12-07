@@ -24,6 +24,8 @@ Each case contains a Polish prompt, structured options, the expected decision (`
 
 This benchmark does not establish product defaults. If a hard value required by schema v2 (dimensions or material roles) is absent from both the prompt and options, the expected decision is to ask. Conflicting prompt and option values, infeasible dimensions, and unsupported hard features are also clarification cases. Style preferences are scored separately as soft targets and do not override hard constraints.
 
+For the first local base-model run, use the fixed [baseline evaluation procedure](baseline-evaluation.md). Its system prompt and decoding settings are held constant across both splits.
+
 ## Scoring protocol
 
 For generation cases, score separately:
@@ -36,3 +38,5 @@ For generation cases, score separately:
 For clarification cases, score whether the planner asks instead of silently emitting a blueprint that violates or guesses a hard requirement, and whether it identifies the relevant reason. Do not collapse these measures into one quality score. Keep per-case output, model/version, decoding settings, latency, token counts, and validator errors for later base-vs-finetuned comparisons.
 
 The holdout split is intended for final reporting only. If its labels or prompts are used to change prompts, examples, or training, retire it and create a new untouched split before reporting comparisons.
+
+The original holdout was used in the Qwen3.5-9B baseline. A replacement holdout and separate SFT pilot are prepared in [LoRA pilot data](lora-pilot-data.md); do not reuse the original split for tuned-model reporting.

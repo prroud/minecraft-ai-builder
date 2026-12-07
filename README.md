@@ -30,6 +30,10 @@ The first prompt planner is scoped to the frozen [blueprint schema v2](schemas/b
 
 The prompt-to-blueprint cases, held-out split, and planner response envelope are described in [prompt benchmark](docs/prompt-benchmark.md).
 
+The local base-model evaluation command and scoring outputs are described in [baseline evaluation](docs/baseline-evaluation.md).
+
+The separate SFT pilot and fresh holdout for a small LoRA experiment are described in [LoRA pilot data](docs/lora-pilot-data.md).
+
 ## Next milestone
 
 The first implementation is a standalone Python prototype: generate a structure file from a hand-authored blueprint, then inspect it in a test world. See [Python prototype](docs/python-prototype.md) for setup and use. The [first vertical-slice plan](docs/next-steps.md) defines the broader sequence and acceptance criteria.
