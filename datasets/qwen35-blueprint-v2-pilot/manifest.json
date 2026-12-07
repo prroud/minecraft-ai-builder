@@ -1,0 +1,19 @@
+{
+  "dataset_version": 1,
+  "dataset_id": "qwen35-blueprint-v2-pilot",
+  "purpose": "Small supervised fine-tuning probe for the schema-v2 Polish blueprint planner",
+  "base_model_candidate": "Qwen/Qwen3.5-9B-Base",
+  "response_contract_version": 1,
+  "blueprint_contract_version": 2,
+  "system_prompt": "system-prompt-v2.txt",
+  "train_file": "train.jsonl",
+  "train_examples": 27,
+  "task_mix": {
+    "generate": 17,
+    "clarify": 10
+  },
+  "source_policy": "Original project-authored prompts and targets; no downloaded schematics, third-party prompts, or model-generated labels.",
+  "training_input_template": "Prośba użytkownika:\n{prompt}\n\nJawne opcje wejściowe (JSON):\n{options}",
+  "split_policy": "The training examples are separate from all prompt benchmark development and holdout files. Do not copy benchmark prompts or near-duplicate compositions into this file.",
+  "limitation": "This is a small pilot dataset for measuring an LoRA signal, not a production training corpus or evidence of broad generalization."
+}
